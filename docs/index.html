@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omarchy Calendars</title>
+  <meta name="description" content="Your calendars in the Omarchy bar: month grid, agenda, event editing and reminders.">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.png" alt="Omarchy Calendars logo">
+    <h1>Omarchy Calendars</h1>
+    <p class="lead">Your calendars in the Omarchy bar.</p>
+    <div class="links">
+      <a class="button primary" href="https://github.com/nydevel/omarchy-calendars">Source code on GitHub</a>
+      <a class="button" href="privacy.html">Privacy policy</a>
+    </div>
+  </header>
+
+  <p>Omarchy Calendars is a free, open-source plugin for the <a href="https://omarchy.org/">Omarchy</a> Linux desktop shell. Click the clock in the bar to open a month grid with your events marked on it and the agenda of the selected day. You can create, edit and delete events from the panel, and reminders arrive as desktop notifications.</p>
+
+  <h2>Features</h2>
+  <ul>
+    <li><strong>Google Calendar</strong> support, with more providers (CalDAV, Microsoft 365, ICS subscriptions) planned.</li>
+    <li>View, create, edit and delete events, including recurring events and reminders.</li>
+    <li>Choose which of your calendars appear in the panel.</li>
+    <li>Works offline: changes are queued and sent when the connection returns.</li>
+    <li>Interface in English, Russian, Spanish, Simplified Chinese, Korean and Japanese.</li>
+  </ul>
+
+  <h2>How it uses your Google data</h2>
+  <p>The app signs in with Google in your own browser and asks for two permissions:</p>
+  <ul>
+    <li><strong>See and edit events on your calendars</strong>: to show your events and save the changes you make in the panel.</li>
+    <li><strong>See the list of your calendars</strong>: so you can choose which calendars to show, with their names and colors.</li>
+  </ul>
+  <p>Everything runs on your computer. Your calendar data is stored only there and is sent only to Google. There is no server operated by the project, no analytics and no advertising. Details are in the <a href="privacy.html">privacy policy</a>.</p>
+
+  <h2>Install</h2>
+  <p>Requires Omarchy 4.5 or later.</p>
+<pre><code>git clone https://github.com/nydevel/omarchy-calendars.git
+cd omarchy-calendars
+./install-local --replace-clock</code></pre>
+  <p>Then click the clock, open <em>Accounts and calendars</em> and sign in with Google.</p>
+
+  <footer>
+    MIT License · <a href="https://github.com/nydevel/omarchy-calendars/issues">Report an issue</a> · <a href="privacy.html">Privacy policy</a>
+  </footer>
+</main>
+</body>
+</html>

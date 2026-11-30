@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · Omarchy Calendars</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <a href="./"><img src="logo.png" alt="Omarchy Calendars logo"></a>
+    <h1>Privacy Policy</h1>
+    <p class="lead">Omarchy Calendars · Effective November 30, 2026</p>
+  </header>
+
+  <p>Omarchy Calendars ("the app") is a free, open-source desktop application that runs entirely on your own computer. This policy explains what data the app accesses, how it is used and how you can remove it. The full source code is available at <a href="https://github.com/nydevel/omarchy-calendars">github.com/nydevel/omarchy-calendars</a>.</p>
+
+  <h2>Summary</h2>
+  <ul>
+    <li>The project operates no servers. Your data never reaches the developers.</li>
+    <li>Your calendar data is stored only on your computer and is exchanged only with Google.</li>
+    <li>No analytics, tracking, advertising or data sales.</li>
+  </ul>
+
+  <h2>Data the app accesses</h2>
+  <p>When you sign in with a Google account, the app requests these permissions:</p>
+  <table>
+    <tr><th>Permission</th><th>Why</th></tr>
+    <tr>
+      <td><code>https://www.googleapis.com/auth/calendar.events</code></td>
+      <td>To display your events (title, time, location, description, reminders, recurrence, meeting links) and to create, update or delete events when you ask it to.</td>
+    </tr>
+    <tr>
+      <td><code>https://www.googleapis.com/auth/calendar.calendarlist.readonly</code></td>
+      <td>To list your calendars with their names, colors and access level, so you can choose which ones to show. The app never changes this list.</td>
+    </tr>
+  </table>
+  <p>The identifier of your primary calendar, which is your account's email address, is used to tell accounts apart and is shown in the app's account list. The app does not request access to your Google profile or email.</p>
+
+  <h2>How the data is used</h2>
+  <p>Google user data is used only to provide the app's user-facing features: showing your calendars and events, editing them at your request and showing reminder notifications. It is not used for any other purpose.</p>
+
+  <h2>Where the data is stored</h2>
+  <ul>
+    <li><strong>Events and calendar list:</strong> a local cache in <code>~/.local/share/omarchy-calendars/</code> and <code>~/.config/omarchy-calendars/</code>, so the panel works offline.</li>
+    <li><strong>Changes not yet sent to Google:</strong> <code>~/.local/state/omarchy-calendars/</code>.</li>
+    <li><strong>Sign-in token:</strong> your system keyring (freedesktop Secret Service). If no keyring is available, in a file readable only by your user. Short-lived access tokens are kept in memory only.</li>
+  </ul>
+  <p>All files are created readable only by your user account.</p>
+
+  <h2>Sharing</h2>
+  <p>The app connects only to Google (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>www.googleapis.com</code>) over HTTPS. It does not transfer, sell or disclose Google user data to anyone else, and does not use it for advertising or to train AI or machine-learning models. No person reads your data.</p>
+
+  <h2>Google API Services User Data Policy</h2>
+  <p>Omarchy Calendars' use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>Removing your data</h2>
+  <ul>
+    <li><strong>Sign out</strong> in the app (Accounts and calendars → Sign out). The app revokes its access at Google and deletes the token and that account's cached data.</li>
+    <li><strong>Uninstall everything:</strong> run <code>./uninstall --purge</code> from the app's folder. It signs out of every account and deletes all local data.</li>
+    <li><strong>Revoke access from Google's side</strong> at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>The app is not directed at children under 13 and does not knowingly collect their data.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>Changes are published on this page and in the project's repository, with a new effective date.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or concerns: open an issue at <a href="https://github.com/nydevel/omarchy-calendars/issues">github.com/nydevel/omarchy-calendars/issues</a>.</p>
+
+  <footer><a href="./">Omarchy Calendars</a> · MIT License</footer>
+</main>
+</body>
+</html>
