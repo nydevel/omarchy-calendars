@@ -1,0 +1,44 @@
+#!/bin/bash
+# Puts the stock clock back and removes the plugin. Events, accounts and the
+# keyring entries stay unless --purge is given, which also signs out of every
+# account (revoking access) and deletes all local calendar data.
+set -euo pipefail
+
+id="io.github.nydevel.calendars"
+dest="$HOME/.config/omarchy/plugins/$id"
+shell_json="$HOME/.config/omarchy/shell.json"
+backups="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy-calendars/backups"
+stamp=$(date +%Y%m%d-%H%M%S)
+
+purge=0
+[[ "${1:-}" == "--purge" ]] && purge=1
+
+if (( purge )) && [[ -x "$dest/run.sh" ]]; then
+  for account in $("$dest/run.sh" status | jq -r '.accounts[]?.id'); do
+    "$dest/run.sh" logout "$account" >/dev/null || true
+  done
+fi
+
+mkdir -p "$backups"
+cp "$shell_json" "$backups/shell.json.$stamp"
+tmp=$(mktemp "$shell_json.XXXXXX")
+jq --arg id "$id" '
+  def unswap: if (type == "object" and .id == $id) or . == $id
+              then (if type == "object" then del(.syncMinutes, .autoPush, .notifications) else {} end) + {id: "omarchy.clock"} else . end;
+  .bar.layout |= with_entries(.value |= (if type == "array" then map(unswap) else . end))
+' "$shell_json" >"$tmp"
+mv "$tmp" "$shell_json"
+
+if [[ -d "$dest" ]]; then
+  mv "$dest" "$backups/plugin.$stamp"
+fi
+
+if (( purge )); then
+  rm -rf "${XDG_CONFIG_HOME:-$HOME/.config}/omarchy-calendars" \
+         "${XDG_DATA_HOME:-$HOME/.local/share}/omarchy-calendars" \
+         "${XDG_CACHE_HOME:-$HOME/.cache}/omarchy-calendars"
+  find "${XDG_STATE_HOME:-$HOME/.local/state}/omarchy-calendars" -mindepth 1 -maxdepth 1 ! -name backups -exec rm -rf {} +
+fi
+
+omarchy-shell -q shell rescanPlugins || true
+echo "Removed $id and restored the stock clock (backups in $backups)."

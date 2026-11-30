@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.nydevel.calendars",
+  "name": "Calendars",
+  "version": "0.1.0",
+  "author": "Nikolay Yasinskiy",
+  "license": "MIT",
+  "description": "The bar clock with your calendars: a month grid with your events, the day's agenda, creating and editing events, and desktop reminders. Google Calendar now, more providers later. The backend is C++/Qt; sign-in is plain OAuth with tokens in your keyring.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Calendars",
+    "description": "Clock with a calendar popup: events, agenda, editing and reminders.",
+    "category": "Time",
+    "allowMultiple": false,
+    "defaultSection": "center",
+    "defaults": {
+      "syncMinutes": 15,
+      "autoPush": true,
+      "notifications": true
+    },
+    "schema": [
+      {
+        "key": "syncMinutes",
+        "type": "integer",
+        "label": "Sync every (minutes)",
+        "description": "How often to download changes from your calendars in the background.",
+        "min": 5,
+        "max": 240,
+        "step": 5,
+        "defaultValue": 15
+      },
+      {
+        "key": "autoPush",
+        "type": "boolean",
+        "label": "Send changes right away",
+        "description": "Send new and edited events immediately. When off, they wait for the next sync.",
+        "defaultValue": true
+      },
+      {
+        "key": "notifications",
+        "type": "boolean",
+        "label": "Event reminders",
+        "description": "Show a desktop notification when an event's reminder is due.",
+        "defaultValue": true
+      }
+    ]
+  }
+}

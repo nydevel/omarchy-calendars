@@ -1,0 +1,11 @@
+# Build output lives in ~/.cache/omarchy-calendars, never here.
+build/
+*.o
+*.moc
+moc_*.cpp
+Makefile
+.qmake.stash
+backend/tests/tst_backend
+# Personal OAuth client files must not be committed.
+google-client.json
+client_secret*.json

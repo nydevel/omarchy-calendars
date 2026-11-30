@@ -1,0 +1,65 @@
+#!/bin/bash
+# Installs this checkout as a local Omarchy shell plugin and builds the
+# backend. With --replace-clock it also takes the stock clock's place in the
+# bar, keeping the clock's format settings; shell.json is backed up first.
+#
+#   ./install-local                 copy the plugin and build the backend
+#   ./install-local --replace-clock …and swap it in for omarchy.clock
+set -euo pipefail
+
+id="io.github.nydevel.calendars"
+src=$(cd "$(dirname "$0")" && pwd)
+dest="$HOME/.config/omarchy/plugins/$id"
+shell_json="$HOME/.config/omarchy/shell.json"
+backups="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy-calendars/backups"
+stamp=$(date +%Y%m%d-%H%M%S)
+
+replace_clock=0
+for arg in "$@"; do
+  case "$arg" in
+    --replace-clock) replace_clock=1 ;;
+    *) echo "install-local: unknown option $arg" >&2; exit 64 ;;
+  esac
+done
+
+for tool in rsync jq qmake6 make; do
+  command -v "$tool" >/dev/null || { echo "install-local: $tool is required" >&2; exit 1; }
+done
+
+if [[ "$src" != "$dest" ]]; then
+  # A checkout added with `omarchy plugin add` is managed by git; do not
+  # overwrite it with a different working copy.
+  if [[ -d "$dest/.git" ]]; then
+    echo "install-local: $dest is a git checkout; update it with 'omarchy plugin update $id'" >&2
+    exit 1
+  fi
+  mkdir -p "$dest"
+  rsync -a --delete --exclude .git --exclude '*.user' "$src/" "$dest/"
+fi
+
+echo "Building the backend (first build takes a few seconds)…"
+if ! "$dest/run.sh" version >/dev/null; then
+  echo "install-local: build failed, see ~/.cache/omarchy-calendars/build.log" >&2
+  exit 1
+fi
+
+if (( replace_clock )); then
+  mkdir -p "$backups"
+  cp "$shell_json" "$backups/shell.json.$stamp"
+  tmp=$(mktemp "$shell_json.XXXXXX")
+  # Swap omarchy.clock for this widget in whichever section it sits,
+  # carrying its settings over; add to the center when there is no clock.
+  jq --arg id "$id" '
+    def swap: if (type == "object" and .id == "omarchy.clock") or . == "omarchy.clock"
+              then (if type == "object" then . else {} end) + {id: $id} else . end;
+    .bar.layout |= with_entries(.value |= (if type == "array" then map(swap) else . end))
+    | if ([.bar.layout[]? | arrays | .[] | select((type == "object" and .id == $id) or . == $id)] | length) == 0
+      then .bar.layout.center = ((.bar.layout.center // []) + [{id: $id}]) else . end
+  ' "$shell_json" >"$tmp"
+  mv "$tmp" "$shell_json"
+  echo "Replaced the stock clock (backup: $backups/shell.json.$stamp)."
+fi
+
+omarchy-shell -q shell rescanPlugins || true
+echo "Installed $id."
+(( replace_clock )) || echo "Add it to the bar with: ./install-local --replace-clock"

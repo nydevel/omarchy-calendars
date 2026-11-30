@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "id": "someone@example.com",
+      "summary": "someone@example.com",
+      "backgroundColor": "#9fe1e7",
+      "accessRole": "owner",
+      "primary": true,
+      "timeZone": "Asia/Yekaterinburg",
+      "defaultReminders": [{"method": "popup", "minutes": 10}, {"method": "email", "minutes": 60}]
+    },
+    {
+      "id": "en.russian#holiday@group.v.calendar.google.com",
+      "summary": "Holidays in Russia",
+      "summaryOverride": "My holidays",
+      "backgroundColor": "red",
+      "accessRole": "reader",
+      "selected": false
+    },
+    {
+      "id": "deleted@example.com",
+      "summary": "Old",
+      "deleted": true,
+      "accessRole": "owner"
+    }
+  ]
+}

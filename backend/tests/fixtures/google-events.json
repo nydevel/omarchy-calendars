@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "id": "series1_20261124T040000Z",
+      "status": "confirmed",
+      "recurringEventId": "series1",
+      "summary": "Standup",
+      "description": "Agenda:<br>Item &amp; more &lt;b&gt;",
+      "htmlLink": "https://www.google.com/calendar/event?eid=abc",
+      "conferenceData": {"entryPoints": [{"entryPointType": "phone", "uri": "tel:+1"}, {"entryPointType": "video", "uri": "https://meet.google.com/abc-defg-hij"}]},
+      "etag": "\"3181161784712000\"",
+      "start": {"dateTime": "2026-11-24T09:00:00+05:00", "timeZone": "Asia/Yekaterinburg"},
+      "end": {"dateTime": "2026-11-24T09:15:00+05:00"},
+      "reminders": {"useDefault": false, "overrides": [{"method": "popup", "minutes": 30}, {"method": "email", "minutes": 1440}, {"method": "popup", "minutes": 5}]}
+    },
+    {
+      "id": "allday1",
+      "status": "confirmed",
+      "summary": "Conference",
+      "start": {"date": "2026-11-25"},
+      "end": {"date": "2026-11-26"},
+      "reminders": {"useDefault": true}
+    },
+    {
+      "id": "gone",
+      "status": "cancelled",
+      "start": {"date": "2026-11-25"},
+      "end": {"date": "2026-11-26"}
+    },
+    {
+      "id": "hostile",
+      "summary": "<img src=\"https://tracker.invalid/x\">\nInjected",
+      "hangoutLink": "javascript:alert(1)",
+      "htmlLink": "http://insecure.example/",
+      "start": {"dateTime": "2026-11-26T10:00:00Z"},
+      "end": {"dateTime": "2026-11-26T09:00:00Z"}
+    }
+  ]
+}
