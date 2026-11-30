@@ -113,10 +113,6 @@ omarchy plugin validate .
 
 Translations live in `i18n/*.json`. Add a key to every catalog; `tests/test_i18n.mjs` checks that keys, placeholders and plural forms match.
 
-## Support the project
-
-If Omarchy Calendars is useful to you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/nydevel).
-
 ## License
 
 MIT. Parts derive from Omarchy's built-in clock; see [NOTICE.md](NOTICE.md).
